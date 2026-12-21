@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Khmer OCR</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Khmer OCR home">
+        <span class="brand-mark" aria-hidden="true">ក</span>
+        <span>KHMER<span class="brand-light">TYPE</span></span>
+      </a>
+      <span class="local-badge"><span aria-hidden="true"></span> Runs on this device</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">KHMER HANDWRITING & PRINT</p>
+      <h1>Turn a line of text<br>into <span>readable words.</span></h1>
+      <p class="subtitle">Upload a clear image of a single line. Your image stays on this computer.</p>
+    </section>
+
+    <section class="workspace" aria-label="Image recognition">
+      <form class="upload-card" method="post" enctype="multipart/form-data">
+        <label class="drop-area" for="image">
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="drop-title" id="file-label">Drop an image here, or <span>browse</span></span>
+          <span class="drop-hint">PNG or JPEG · up to 10 MB · one line works best</span>
+          <input id="image" name="image" type="file" accept="image/*" required>
+        </label>
+        <button class="submit-button" type="submit">
+          Recognize text
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        {% if error %}
+          <p class="message error" role="alert">{{ error }}</p>
+        {% endif %}
+      </form>
+
+      <aside class="tip-card">
+        <span class="tip-icon" aria-hidden="true">✳</span>
+        <div>
+          <p class="tip-title">A little tip</p>
+          <p class="tip-copy">Crop close to the text and keep the image straight for a better result.</p>
+        </div>
+      </aside>
+    </section>
+
+    {% if result is not none %}
+      <section class="result-card" aria-live="polite">
+        <div class="result-heading">
+          <div>
+            <p class="eyebrow">RECOGNITION RESULT</p>
+            <h2>Prediction</h2>
+          </div>
+          <button class="copy-button" id="copy-button" type="button">Copy text</button>
+        </div>
+        <p class="result-text" id="result-text" lang="km" dir="auto">{{ result if result else "No text was recognized." }}</p>
+        <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      </section>
+    {% endif %}
+
+    <footer>
+      <span>Khmer OCR</span>
+      <span>Powered by your local CRNN model</span>
+    </footer>
+  </main>
+  <script>
+    const fileInput = document.getElementById("image");
+    const fileLabel = document.getElementById("file-label");
+    if (fileInput && fileLabel) {
+      fileInput.addEventListener("change", () => {
+        fileLabel.textContent = fileInput.files.length
+          ? fileInput.files[0].name
+          : "Drop an image here, or browse";
+      });
+    }
+
+    const copyButton = document.getElementById("copy-button");
+    if (copyButton) {
+      copyButton.addEventListener("click", async () => {
+        const text = document.getElementById("result-text").textContent;
+        const status = document.getElementById("copy-status");
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = "Copied to clipboard.";
+        } catch {
+          status.textContent = "Copy is unavailable in this browser.";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
