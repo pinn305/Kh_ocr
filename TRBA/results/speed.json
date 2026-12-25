@@ -1,0 +1,11 @@
+{
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "amp": true,
+  "batch_size": 128,
+  "timed_batches": 6,
+  "warmup_batches_excluded": 1,
+  "ms_per_image_attn_greedy": 1.777680953124398,
+  "ms_per_image_ctc": 0.8790107747410995,
+  "params_million": 11.503932
+}
