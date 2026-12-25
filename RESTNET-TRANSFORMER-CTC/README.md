@@ -5,8 +5,8 @@ Line-level recognition of Khmer handwriting: the input is an image of **one hand
 We compare a zero-shot OCR model (Netra-OCR) with our own **ResNet + Transformer + CTC** model, trained as a baseline, with data augmentation, and with pretraining.
 
 - **Trained model (Hugging Face):** [https://huggingface.co/RaneChoeun/khmer-htr-resnet-transformer-ctc](https://huggingface.co/RaneChoeun/Restnet-Transform-CTC)
-- **Source code (GitHub):** [https://github.com/Choeunrane/khmer-handwriting-recognition](https://github.com/Choeunrane/Khmer-OCR-Project)
-
+- **Source code (GitHub):** [(https://github.com/Choeunrane/Khmer-OCR-Project)
+](https://github.com/Choeunrane/Khmer-OCR-Project)
 ## Results (official test set, 217 lines)
 
 | Model | Training on our data | CER | WER |
